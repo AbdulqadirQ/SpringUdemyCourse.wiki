@@ -218,7 +218,7 @@ Beans can also contain Lists/Sets as parameter arguments or properties. e.g. for
 	
 	We can also represent sets (i.e. not have duplicate values):
 	
-		<bean id="basket" class="com.abdulqadirsprojects.springCourse.FruitBasket">
+	<bean id="basket" class="com.abdulqadirsprojects.springCourse.FruitBasket">
 		<constructor-arg value="John's basket"></constructor-arg>
 		<constructor-arg>
 			<set>
