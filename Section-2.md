@@ -158,3 +158,76 @@ still be using the class' constructor to initialise the object):
 
 A factory method is just another way of creating a Bean. A factory class can also be created, whose factory method
 wouldn't have to be static
+
+****************
+
+Factory Pattern:
+
+	- consists of creating a factory class that has one or more factory methods
+	- used when wanting to create lots of objects with the same inteface, or having the same parent
+	- used when creating an object is complex (e.g. lots of constructor parameters)
+	- used when it's possible to simplify choice of objects
+
+	
+	- basic idea is to have a class with a static method which creates an object based on what we want
+
+
+****************
+
+P Namespace can be used to set property tags of a bean in a different way. e.g:
+
+	<bean id="address2" class="com.abdulqadirsprojects.springCourse.Address" p:street="23 Vinyard Lane" 
+		p:postcode="6789">	
+	</bean>
+	
+	(the xml page has to be defined with: 	xmlns:p="http://www.springframework.org/schema/p") 
+	
+	// this achieves the exact same result as this:
+	
+	<bean id="address2" class="com.abdulqadirsprojects.springCourse.Address">		
+		<property name="street" value="123"></property>
+		<property name="postcode" value="6789"></property>
+	</bean>
+	
+	
+How to set list or set parameter arguments, or properties, or constructor arguments in Sptring:
+
+Beans can also contain Lists/Sets as parameter arguments or properties. e.g. for the following constructor:
+
+	public FruitBasket(String name, List<String> fruits) {
+		this.name = name;
+		this.fruits = fruits;
+	}
+	
+	The bean would be:
+
+	<bean id="basket" class="com.abdulqadirsprojects.springCourse.FruitBasket">
+		<constructor-arg value="John's basket"></constructor-arg>
+		<constructor-arg>
+			<list>
+				<value>apple</value>
+				<value>banana</value>
+				<value>orange</value>
+				<value>kiwi</value>
+				<value>pear</value>
+			</list>
+		</constructor-arg>
+	</bean>
+	
+	
+	
+	We can also represent sets (i.e. not have duplicate values):
+	
+		<bean id="basket" class="com.abdulqadirsprojects.springCourse.FruitBasket">
+		<constructor-arg value="John's basket"></constructor-arg>
+		<constructor-arg>
+			<set>
+				<value>apple</value>
+				<value>banana</value>
+				<value>orange</value>
+				<value>kiwi</value>
+				<value>pear</value>
+				<value>orange</value>
+			</set>
+		</constructor-arg>
+	</bean>
